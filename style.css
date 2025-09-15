@@ -1,0 +1,13 @@
+body {
+      margin: 0;
+      overflow: hidden;
+      background-color: black;
+    }
+
+    #bloc {
+      width: 75px;
+      height: 75px;
+      background-color: white;
+      position: absolute;
+    }
+   

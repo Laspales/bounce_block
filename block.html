@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Bof</title>
+  
+</head>
+<body>
+  <div id="bloc"></div>
+
+  <script>
+    const bloc = document.getElementById('bloc');
+    let posX = window.innerWidth - 75;
+    let posY = window.innerHeight -75; 
+    let dx = 2; 
+    let dy = 2; 
+
+    function moveBloc() {
+      const blocWidth = bloc.offsetWidth;
+      const blocHeight = bloc.offsetHeight;
+      const windowWidth = window.innerWidth;
+      const windowHeight = window.innerHeight;
+
+
+      if (posX + dx <= 0 || posX + blocWidth + dx >= windowWidth) {
+        dx = -dx;
+      }
+      if (posY + dy <= 0 || posY + blocHeight + dy >= windowHeight) {
+        dy = -dy; 
+      }
+
+      posX += dx;
+      posY += dy;
+
+      bloc.style.left = posX + 'px';
+      bloc.style.top = posY + 'px';
+    }
+
+    setInterval(moveBloc, 10);
+  </script>
+</body>
+</html>
